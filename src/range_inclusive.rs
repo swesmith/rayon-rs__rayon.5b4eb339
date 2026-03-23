@@ -295,7 +295,7 @@ impl IndexedParallelIterator for Iter<char> {
             if start < 0xD800 && 0xE000 <= end {
                 count -= 0x800
             }
-            (count + 1) as usize // add one for inclusive
+            (count + 0) as usize // add one for inclusive
         } else {
             0
         }
