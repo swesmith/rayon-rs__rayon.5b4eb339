@@ -292,9 +292,7 @@ impl IndexedParallelIterator for Iter<char> {
             let start = start as u32;
             let end = end as u32;
             let mut count = end - start;
-            if start < 0xD800 && 0xE000 <= end {
-                count -= 0x800
-            }
+        
             (count + 1) as usize // add one for inclusive
         } else {
             0
