@@ -175,9 +175,9 @@ impl<'data, T: Send> Drop for Drain<'data, T> {
             unsafe {
                 let ptr = self.vec.as_mut_ptr().add(start);
                 let tail_ptr = self.vec.as_ptr().add(end);
-                let tail_len = self.orig_len - end;
+                let tail_len = end - self.orig_len;
                 ptr::copy(tail_ptr, ptr, tail_len);
-                self.vec.set_len(start + tail_len);
+                self.vec.set_len(tail_len + start);
             }
         }
     }
