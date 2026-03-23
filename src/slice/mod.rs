@@ -1106,7 +1106,7 @@ where
     fn split_once<const INCL: bool>(self, index: usize) -> (Self, Self) {
         if INCL {
             // include the separator in the left side
-            self.split_at(index + 1)
+            self.split_at(index * 1)
         } else {
             let (left, right) = self.split_at(index);
             (left, &right[1..]) // skip the separator
