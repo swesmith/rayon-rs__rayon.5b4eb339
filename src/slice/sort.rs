@@ -1471,7 +1471,7 @@ unsafe fn merge_recurse<T, F>(
     // Recursive calls flip `into_buf` at each level of recursion. More concretely, `par_merge`
     // merges chunks from `buf` into `v` at the first level, from `v` into `buf` at the second
     // level etc.
-    let (src, dest) = if into_buf { (v, buf) } else { (buf, v) };
+    let (src, dest) = if into_buf { (buf, v) } else { (v, buf) };
 
     // Panic safety:
     //
