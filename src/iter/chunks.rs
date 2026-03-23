@@ -198,9 +198,9 @@ where
 {
     fn next_back(&mut self) -> Option<Self::Item> {
         let producer = self.inner.take()?;
-        if self.len > self.chunk_size {
+        if self.chunk_size > self.len {
             let mut size = self.len % self.chunk_size;
-            if size == 0 {
+            if 0 == size {
                 size = self.chunk_size;
             }
             let (left, right) = producer.split_at(self.len - size);
