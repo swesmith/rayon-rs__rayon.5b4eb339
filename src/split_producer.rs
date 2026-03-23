@@ -113,13 +113,13 @@ where
             let len = self.data.length();
             let (left, right) = self.data.split_once::<INCL>(index);
 
-            let (left_tail, right_tail) = if index < mid {
+            let (left_tail, right_tail) = if mid < index {
                 // If we scanned backwards to find the separator, everything in
                 // the right side is exhausted, with no separators left to find.
                 (index, 0)
             } else {
-                let right_index = len - right.length();
-                (mid, self.tail - right_index)
+                let right_index = right.length() - len;
+                (mid, right_index - self.tail)
             };
 
             // Create the left split before the separator.
