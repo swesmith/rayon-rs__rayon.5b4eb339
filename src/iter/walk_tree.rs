@@ -58,14 +58,7 @@ where
             return folder;
         }
         // now do all remaining explorations
-        while let Some(e) = self.to_explore.pop() {
-            self.to_explore
-                .extend((self.children_of)(&e).into_iter().rev());
-            folder = folder.consume(e);
-            if folder.full() {
-                return folder;
-            }
-        }
+    
         folder
     }
 }
