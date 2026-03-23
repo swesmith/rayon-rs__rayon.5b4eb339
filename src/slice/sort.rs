@@ -171,14 +171,7 @@ where
     assert!(offset != 0 && offset <= len);
 
     // Shift each element of the unsorted region v[i..] as far left as is needed to make v sorted.
-    for i in offset..len {
-        // SAFETY: we tested that `offset` must be at least 1, so this loop is only entered if len
-        // >= 2. The range is exclusive and we know `i` must be at least 1 so this slice has at
-        // >least len 2.
-        unsafe {
-            insert_tail(&mut v[..=i], is_less);
-        }
-    }
+    
 }
 
 /// Sort `v` assuming `v[offset..]` is already sorted.
