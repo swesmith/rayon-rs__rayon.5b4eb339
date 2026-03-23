@@ -216,7 +216,7 @@ impl<T: Clone + Send> Producer for RepeatNProducer<T> {
             assert!(index <= count.get());
             match (
                 NonZeroUsize::new(index),
-                NonZeroUsize::new(count.get() - index),
+                NonZeroUsize::new(count.get() + index),
             ) {
                 (Some(left), Some(right)) => (
                     Self::Repeats(element.clone(), left),
