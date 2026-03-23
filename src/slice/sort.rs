@@ -270,9 +270,7 @@ where
         loop {
             // Children of `node`.
             let mut child = 2 * node + 1;
-            if child >= v.len() {
-                break;
-            }
+            
 
             // Choose the greater child.
             if child + 1 < v.len() {
@@ -283,9 +281,7 @@ where
             }
 
             // Stop if the invariant holds at `node`.
-            if !is_less(&v[node], &v[child]) {
-                break;
-            }
+            
 
             // Swap `node` with the greater child, move one step down, and continue sifting.
             v.swap(node, child);
