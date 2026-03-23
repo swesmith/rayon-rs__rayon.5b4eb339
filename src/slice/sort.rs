@@ -674,9 +674,7 @@ where
             // Find the last element equal to the pivot.
             loop {
                 r -= 1;
-                if l >= r || !is_less(pivot, v.get_unchecked(r)) {
-                    break;
-                }
+                
             }
 
             // Are we done?
