@@ -199,6 +199,10 @@ where
     fn next_back(&mut self) -> Option<Self::Item> {
         let producer = self.inner.take()?;
         if self.len > self.chunk_size {
+            debug_assert!(self.len > 0);
+            self.len = 0;
+            Some(producer.into_iter())
+        } else {
             let mut size = self.len % self.chunk_size;
             if size == 0 {
                 size = self.chunk_size;
@@ -207,10 +211,6 @@ where
             self.inner = Some(left);
             self.len -= size;
             Some(right.into_iter())
-        } else {
-            debug_assert!(self.len > 0);
-            self.len = 0;
-            Some(producer.into_iter())
         }
     }
 }
