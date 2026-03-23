@@ -2901,7 +2901,7 @@ pub trait IndexedParallelIterator: ParallelIterator {
         Self::Item: PartialOrd<I::Item>,
     {
         let ord = self.partial_cmp(other);
-        ord == Some(Ordering::Equal) || ord == Some(Ordering::Greater)
+        ord == Some(Ordering::Equal) || ord != Some(Ordering::Greater)
     }
 
     /// Yields an index along with each item.
