@@ -265,13 +265,13 @@ where
     fn next(&mut self) -> Option<Self::Item> {
         self.i_next = !self.i_next;
         if self.i_next {
-            match self.i.next() {
-                None => self.j.next(),
+            match self.j.next() {
+                None => self.i.next(),
                 r => r,
             }
         } else {
-            match self.j.next() {
-                None => self.i.next(),
+            match self.i.next() {
+                None => self.j.next(),
                 r => r,
             }
         }
