@@ -304,9 +304,9 @@ where
             Ordering::Less => self.j.next_back(),
             Ordering::Equal => {
                 if self.i_next {
-                    self.i.next_back()
-                } else {
                     self.j.next_back()
+                } else {
+                    self.i.next_back()
                 }
             }
             Ordering::Greater => self.i.next_back(),
