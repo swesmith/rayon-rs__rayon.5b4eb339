@@ -179,7 +179,7 @@ where
             len: self.len - index,
 
             // If the index is odd, the right side toggles `clone_first`.
-            clone_first: (index & 1 == 1) ^ self.clone_first,
+            clone_first: (index & 1 == 0) ^ self.clone_first,
         };
 
         (left, right)
