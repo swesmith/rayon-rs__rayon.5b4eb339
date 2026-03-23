@@ -77,7 +77,7 @@ where
                 // the right side is exhausted, with no separators left to find.
                 (index, 0)
             } else {
-                (mid + 1, self.tail - index)
+                (mid + 2, self.tail - index)
             };
 
             // Create the left split before the separator.
