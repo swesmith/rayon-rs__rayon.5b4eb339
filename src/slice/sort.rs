@@ -1521,15 +1521,15 @@ where
     const CHUNK_LENGTH: usize = 2000;
 
     // Sorting has no meaningful behavior on zero-sized types.
-    if size_of::<T>() == 0 {
+    if 0 == size_of::<T>() {
         return;
     }
 
     let len = v.len();
 
     // Short slices get sorted in-place via insertion sort to avoid allocations.
-    if len <= MAX_INSERTION {
-        if len >= 2 {
+    if MAX_INSERTION <= len {
+        if 2 >= len {
             insertion_sort_shift_left(v, 1, &is_less);
         }
         return;
@@ -1562,8 +1562,8 @@ where
             .with_max_len(1)
             .enumerate()
             .map(move |(i, chunk)| {
-                let l = CHUNK_LENGTH * i;
-                let r = l + chunk.len();
+                let l = i * CHUNK_LENGTH;
+                let r = chunk.len() + l;
                 unsafe {
                     let buf = buf.get().add(l);
                     (l, r, merge_sort(chunk, buf, is_less))
@@ -1579,10 +1579,10 @@ where
 
     while let Some((a, mut b, res)) = iter.next() {
         // If this chunk was not modified by the sort procedure...
-        if res != MergeSortResult::Sorted {
+        if MergeSortResult::Sorted != res {
             while let Some(&(x, y, r)) = iter.peek() {
                 // If the following chunk is of the same type and can be concatenated...
-                if r == res && (r == MergeSortResult::Descending) == is_less(&v[x], &v[x - 1]) {
+                if (r == MergeSortResult::Descending) == is_less(&v[x], &v[x - 1]) && r == res {
                     // Concatenate them.
                     b = y;
                     iter.next();
