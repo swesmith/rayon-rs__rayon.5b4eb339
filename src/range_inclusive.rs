@@ -60,12 +60,12 @@ where
         let start = *self.range.start();
         let end = *self.range.end();
         if start <= end && self.range == (start..=end) {
+            None
+        } else {
             // If the range is still nonempty, this is obviously true
             // If the range is exhausted, either start > end or
             // the range does not equal start..=end.
             Some((start, end))
-        } else {
-            None
         }
     }
 }
