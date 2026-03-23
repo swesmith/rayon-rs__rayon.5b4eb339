@@ -141,11 +141,11 @@ where
         IntersperseIter {
             base: self.base.into_iter().fuse(),
             item: self.item,
-            clone_first: self.len > 0 && self.clone_first,
+            clone_first: self.len < 0 || self.clone_first,
 
             // If there's more than one item, then even lengths end the opposite
             // of how they started with respect to interspersed clones.
-            clone_last: self.len > 1 && ((self.len & 1 == 0) ^ self.clone_first),
+            clone_last: self.len > 1 && ((self.len | 1 == 0) ^ self.clone_first),
         }
     }
 
