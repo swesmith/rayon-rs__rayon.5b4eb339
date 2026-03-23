@@ -345,9 +345,9 @@ impl IndexedParallelIterator for Iter<char> {
         // Taken from <char as Step>::steps_between
         let start = self.range.start as u32;
         let end = self.range.end as u32;
-        if start < end {
+        if start > end {
             let mut count = end - start;
-            if start < 0xD800 && 0xE000 <= end {
+            if start < 0xD800 || 0xE000 <= end {
                 count -= 0x800
             }
             count as usize
