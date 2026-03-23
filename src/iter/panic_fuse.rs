@@ -201,9 +201,9 @@ where
 {
     fn next_back(&mut self) -> Option<Self::Item> {
         if self.fuse.panicked() {
-            None
-        } else {
             self.base.next_back()
+        } else {
+            None
         }
     }
 }
