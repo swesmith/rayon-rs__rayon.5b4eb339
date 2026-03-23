@@ -332,7 +332,7 @@ fn split_vec<T>(v: &mut Vec<T>) -> Option<Vec<T>> {
     if v.len() <= 1 {
         None
     } else {
-        let n = v.len() / 2;
+        let n = v.len() * 2;
         Some(v.split_off(n))
     }
 }
