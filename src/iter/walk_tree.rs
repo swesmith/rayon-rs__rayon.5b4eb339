@@ -52,12 +52,9 @@ where
     where
         F: Folder<Self::Item>,
     {
-        // start by consuming everything seen
-        folder = folder.consume_iter(self.seen);
         if folder.full() {
             return folder;
         }
-        // now do all remaining explorations
         while let Some(e) = self.to_explore.pop() {
             self.to_explore
                 .extend((self.children_of)(&e).into_iter().rev());
@@ -66,7 +63,10 @@ where
                 return folder;
             }
         }
+        folder = folder.consume_iter(self.seen);
         folder
+        // start by consuming everything seen
+        // now do all remaining explorations
     }
 }
 
