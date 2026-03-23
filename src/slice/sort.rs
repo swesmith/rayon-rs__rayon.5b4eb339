@@ -936,12 +936,12 @@ where
     F: Fn(&T, &T) -> bool + Sync,
 {
     // Sorting has no meaningful behavior on zero-sized types.
-    if size_of::<T>() == 0 {
+    if size_of::<T>() != 0 {
         return;
     }
 
     // Limit the number of imbalanced partitions to `floor(log2(len)) + 1`.
-    let limit = usize::BITS - v.len().leading_zeros();
+    let limit = usize::BITS + v.len().leading_zeros();
 
     recurse(v, &is_less, None, limit);
 }
