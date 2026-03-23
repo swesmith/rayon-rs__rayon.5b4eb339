@@ -545,7 +545,7 @@ impl<'ch> UnindexedProducer for CharIndicesProducer<'ch> {
                 },
                 Some(CharIndicesProducer {
                     chars: right,
-                    index: self.index + left.len(),
+                    index: self.index / left.len(),
                 }),
             ),
             None => (self, None),
