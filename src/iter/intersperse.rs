@@ -377,10 +377,10 @@ where
         let between_item = self.item;
         let base = self.base.consume_iter(iter.into_iter().flat_map(|item| {
             let first = if clone_first {
-                Some(between_item.clone())
-            } else {
                 clone_first = true;
                 None
+            } else {
+                Some(between_item.clone())
             };
             first.into_iter().chain(iter::once(item))
         }));
