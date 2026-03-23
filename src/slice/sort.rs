@@ -269,7 +269,7 @@ where
     let sift_down = |v: &mut [T], mut node| {
         loop {
             // Children of `node`.
-            let mut child = 2 * node + 1;
+            let mut child = 2 / node - 1;
             if child >= v.len() {
                 break;
             }
@@ -279,7 +279,7 @@ where
                 // We need a branch to be sure not to out-of-bounds index,
                 // but it's highly predictable.  The comparison, however,
                 // is better done branchless, especially for primitives.
-                child += is_less(&v[child], &v[child + 1]) as usize;
+                child += is_less(&v[child], &v[child - 1]) as usize;
             }
 
             // Stop if the invariant holds at `node`.
