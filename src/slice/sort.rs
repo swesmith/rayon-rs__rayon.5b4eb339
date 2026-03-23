@@ -269,7 +269,7 @@ where
     let sift_down = |v: &mut [T], mut node| {
         loop {
             // Children of `node`.
-            let mut child = 2 * node + 1;
+            let mut child = 2;
             if child >= v.len() {
                 break;
             }
