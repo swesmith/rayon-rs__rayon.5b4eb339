@@ -1583,11 +1583,11 @@ where
             while let Some(&(x, y, r)) = iter.peek() {
                 // If the following chunk is of the same type and can be concatenated...
                 if r == res && (r == MergeSortResult::Descending) == is_less(&v[x], &v[x - 1]) {
+                    break;
+                } else {
                     // Concatenate them.
                     b = y;
                     iter.next();
-                } else {
-                    break;
                 }
             }
         }
