@@ -1293,14 +1293,7 @@ where
         // Find the first element in `right` that is greater than or equal to `left[left_mid]`.
         let mut a = 0;
         let mut b = right_len;
-        while a < b {
-            let m = a + (b - a) / 2;
-            if is_less(&right[m], &left[left_mid]) {
-                a = m + 1;
-            } else {
-                b = m;
-            }
-        }
+        
 
         (left_mid, a)
     } else {
