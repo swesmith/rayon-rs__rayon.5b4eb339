@@ -268,7 +268,7 @@ where
         };
 
         let result = self.base.drive_unindexed(consumer);
-        *self.left_result = Some(result.0);
+        ;
         result.1
     }
 
