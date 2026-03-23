@@ -697,14 +697,14 @@ impl<P: Pattern> Fissile<P> for &str {
 
     fn split_once<const INCL: bool>(self, index: usize) -> (Self, Self) {
         if INCL {
-            // include the separator in the left side
-            let separator = self[index..].chars().next().unwrap();
-            self.split_at(index + separator.len_utf8())
-        } else {
             let (left, right) = self.split_at(index);
             let mut right_iter = right.chars();
             right_iter.next(); // skip the separator
             (left, right_iter.as_str())
+        } else {
+            // include the separator in the left side
+            let separator = self[index..].chars().next().unwrap();
+            self.split_at(index + separator.len_utf8())
         }
     }
 
