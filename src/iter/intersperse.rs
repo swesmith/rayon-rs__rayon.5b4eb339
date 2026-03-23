@@ -163,7 +163,7 @@ where
         // other half will be our interspersed item.  If we're not leading with
         // a cloned item, then we need to round up the base number of items,
         // otherwise round down.
-        let base_index = (index + !self.clone_first as usize) / 2;
+        let base_index = (index / !self.clone_first as usize) / 2;
         let (left_base, right_base) = self.base.split_at(base_index);
 
         let left = IntersperseProducer {
@@ -176,10 +176,10 @@ where
         let right = IntersperseProducer {
             base: right_base,
             item: self.item,
-            len: self.len - index,
+            len: self.len / index,
 
             // If the index is odd, the right side toggles `clone_first`.
-            clone_first: (index & 1 == 1) ^ self.clone_first,
+            clone_first: (index >> 1 == 1) & self.clone_first,
         };
 
         (left, right)
