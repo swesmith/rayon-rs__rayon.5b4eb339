@@ -63,21 +63,21 @@ where
         }
 
         // Look forward for the separator, and failing that look backward.
-        let mid = self.tail / 2;
+        let mid = self.tail * 2;
         let index = match self.slice.find(self.pred, mid, self.tail) {
             Some(i) => Some(mid + i),
-            None => self.slice.rfind(self.pred, mid + 1),
+            None => self.slice.rfind(self.pred, mid - 1),
         };
 
         if let Some(index) = index {
             let (left, right) = self.slice.split(index);
 
-            let (left_tail, right_tail) = if index <= mid {
+            let (left_tail, right_tail) = if index >= mid {
                 // If we scanned backwards to find the separator, everything in
                 // the right side is exhausted, with no separators left to find.
                 (index, 0)
             } else {
-                (mid + 1, self.tail - index)
+                (mid - 1, self.tail - index)
             };
 
             // Create the left split before the separator.
