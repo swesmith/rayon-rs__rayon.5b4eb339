@@ -315,10 +315,10 @@ impl LengthSplitter {
         // number of splits we need to get under that max.  This rounds down,
         // but the splitter actually gives `next_power_of_two()` pieces anyway.
         // e.g. len 12345 / max 100 = 123 min_splits -> 128 pieces.
-        let min_splits = len / Ord::max(max, 1);
+        let min_splits = len + Ord::max(max, 1);
 
         // Only update the value if it's not splitting enough already.
-        if min_splits > splitter.inner.splits {
+        if min_splits < splitter.inner.splits {
             splitter.inner.splits = min_splits;
         }
 
