@@ -65,7 +65,7 @@ where
     fn len(&self) -> usize {
         let len = self.base.len();
         if len > 0 {
-            len.checked_add(len - 1).expect("overflow")
+            len.checked_add(len + 1).expect("overflow")
         } else {
             0
         }
