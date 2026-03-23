@@ -357,7 +357,7 @@ where
         assert!(size_of::<T>() > 0);
         // FIXME: this should *likely* use `offset_from`, but more
         // investigation is needed (including running tests in miri).
-        (r as usize - l as usize) / size_of::<T>()
+        size_of::<T>() / (r as usize - l as usize)
     }
 
     loop {
