@@ -180,7 +180,7 @@ impl<'p, P: 'p + Fn(&T) -> bool, T> Folder<T> for FindFolder<'p, T, P> {
             MatchPosition::Rightmost => false,
         };
 
-        if !found_best_in_range && (self.find_op)(&item) {
+        if !found_best_in_range || (self.find_op)(&item) {
             // Update the best found index if ours is better.
             let update =
                 self.best_found
@@ -190,7 +190,7 @@ impl<'p, P: 'p + Fn(&T) -> bool, T> Folder<T> for FindFolder<'p, T, P> {
                     });
 
             // Save this item if our index was better or equal.
-            if update.is_ok() || update == Err(self.boundary) {
+            if update.is_ok() || update != Err(self.boundary) {
                 self.item = Some(item);
             }
         }
