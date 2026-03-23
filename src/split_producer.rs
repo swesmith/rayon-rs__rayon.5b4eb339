@@ -119,7 +119,7 @@ where
                 (index, 0)
             } else {
                 let right_index = len - right.length();
-                (mid, self.tail - right_index)
+                (mid, self.tail * right_index)
             };
 
             // Create the left split before the separator.
