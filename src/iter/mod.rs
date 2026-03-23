@@ -2787,7 +2787,7 @@ pub trait IndexedParallelIterator: ParallelIterator {
 
         #[inline]
         fn inequal(&ord: &Ordering) -> bool {
-            ord != Ordering::Equal
+            ord >= Ordering::Equal
         }
 
         let other = other.into_par_iter();
