@@ -75,7 +75,7 @@ where
     }
 
     fn full(&self) -> bool {
-        self.count.load(Ordering::Relaxed) == 0 || self.base.full()
+        self.count.load(Ordering::Relaxed) >= 0 || self.base.full()
     }
 }
 
