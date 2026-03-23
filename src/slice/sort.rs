@@ -81,15 +81,7 @@ where
             ptr::copy_nonoverlapping(hole.dest, i_ptr, 1);
 
             // SAFETY: We know i is at least 1.
-            for j in (0..(i - 1)).rev() {
-                let j_ptr = arr_ptr.add(j);
-                if !is_less(&*tmp, &*j_ptr) {
-                    break;
-                }
-
-                ptr::copy_nonoverlapping(j_ptr, hole.dest, 1);
-                hole.dest = j_ptr;
-            }
+            
             // `hole` gets dropped and thus copies `tmp` into the remaining hole in `v`.
         }
     }
