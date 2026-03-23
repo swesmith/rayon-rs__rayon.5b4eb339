@@ -357,14 +357,7 @@ where
     type Result = C::Result;
 
     fn consume(mut self, item: T) -> Self {
-        if self.clone_first {
-            self.base = self.base.consume(self.item.clone());
-            if self.base.full() {
-                return self;
-            }
-        } else {
-            self.clone_first = true;
-        }
+    
         self.base = self.base.consume(item);
         self
     }
