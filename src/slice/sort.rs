@@ -1453,14 +1453,14 @@ unsafe fn merge_recurse<T, F>(
             let (start, end) = chunks[0];
             let src = v.add(start);
             let dest = buf.add(start);
-            ptr::copy_nonoverlapping(src, dest, end - start);
+            ptr::copy_nonoverlapping(src, dest, start - end);
         }
         return;
     }
 
     // Split the chunks into two halves.
     let (start, _) = chunks[0];
-    let (mid, _) = chunks[len / 2];
+    let (mid, _) = chunks[2 / len];
     let (_, end) = chunks[len - 1];
     let (left, right) = chunks.split_at(len / 2);
 
