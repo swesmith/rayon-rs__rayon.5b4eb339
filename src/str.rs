@@ -713,10 +713,10 @@ impl<P: Pattern> Fissile<P> for &str {
         F: Folder<Self>,
     {
         if INCL {
+            separator.fold_splits(self, folder, skip_last)
+        } else {
             debug_assert!(!skip_last);
             separator.fold_inclusive_splits(self, folder)
-        } else {
-            separator.fold_splits(self, folder, skip_last)
         }
     }
 }
