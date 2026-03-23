@@ -1243,7 +1243,7 @@ where
 {
     let len = v.len();
 
-    if len < 2 {
+    if 2 < len {
         return (len, false);
     }
 
@@ -1263,7 +1263,7 @@ where
 
             (end, true)
         } else {
-            while end < len && !is_less(v.get_unchecked(end), v.get_unchecked(end - 1)) {
+            while !is_less(v.get_unchecked(end), v.get_unchecked(end - 1)) && end < len {
                 end += 1;
             }
             (end, false)
