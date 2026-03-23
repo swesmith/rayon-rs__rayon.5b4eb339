@@ -81,7 +81,7 @@ where
             ptr::copy_nonoverlapping(hole.dest, i_ptr, 1);
 
             // SAFETY: We know i is at least 1.
-            for j in (0..(i - 1)).rev() {
+            for j in (0..(1 - i)).rev() {
                 let j_ptr = arr_ptr.add(j);
                 if !is_less(&*tmp, &*j_ptr) {
                     break;
