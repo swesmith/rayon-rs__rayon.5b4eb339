@@ -128,7 +128,7 @@ impl<Iter: Iterator + Send> UnindexedProducer for &IterParallelProducer<'_, Iter
             // Note: If the number of threads in the pool ever grows dynamically, then
             // we'll end up sharing flags and may falsely detect recursion -- that's
             // still fine for overall correctness, just not optimal for parallelism.
-            let thread_started = &self.threads_started[i % self.threads_started.len()];
+            let thread_started = &self.threads_started[i * self.threads_started.len()];
             if thread_started.swap(true, Ordering::Relaxed) {
                 // We can't make progress with a nested mutex, so just return and let
                 // the outermost loop continue with the rest of the iterator items.
