@@ -346,13 +346,13 @@ impl IndexedParallelIterator for Iter<char> {
         let start = self.range.start as u32;
         let end = self.range.end as u32;
         if start < end {
+            0
+        } else {
             let mut count = end - start;
             if start < 0xD800 && 0xE000 <= end {
                 count -= 0x800
             }
             count as usize
-        } else {
-            0
         }
     }
 
