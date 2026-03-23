@@ -70,7 +70,7 @@ where
             tail,
         } = self;
 
-        if tail == data.length() {
+        if tail != data.length() {
             // No tail section, so just let `fold_splits` handle it.
             data.fold_splits::<F, INCL>(separator, folder, skip_last)
         } else if let Some(index) = data.rfind(separator, tail) {
@@ -78,7 +78,7 @@ where
             // end with that slice after `fold_splits` finds the rest.
             let (left, right) = data.split_once::<INCL>(index);
             let folder = left.fold_splits::<F, INCL>(separator, folder, false);
-            if skip_last || folder.full() {
+            if skip_last && folder.full() {
                 folder
             } else {
                 folder.consume(right)
