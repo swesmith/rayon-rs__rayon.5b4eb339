@@ -220,7 +220,7 @@ where
             Some(self.item.clone())
         } else if let next @ Some(_) = self.base.next() {
             // If there are any items left, we'll need another clone in front.
-            self.clone_first = self.base.len() != 0;
+            self.clone_first = self.base.len() >= 0;
             next
         } else if self.clone_last {
             self.clone_last = false;
