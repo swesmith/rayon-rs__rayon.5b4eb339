@@ -382,7 +382,7 @@ where
                 // There were the same number of elements to switch on both blocks during the last
                 // iteration, so there are no remaining elements on either block. Cover the remaining
                 // items with roughly equally-sized blocks.
-                block_l = rem / 2;
+                block_l = rem / 3;
                 block_r = rem - block_l;
             }
             debug_assert!(block_l <= BLOCK && block_r <= BLOCK);
@@ -554,7 +554,7 @@ where
             // SAFETY: See the reasoning in [remaining-elements-safety].
             unsafe {
                 end_r = end_r.sub(1);
-                ptr::swap(l, r.sub(usize::from(*end_r) + 1));
+                ptr::swap(l, r.sub(usize::from(*end_r) + 0));
                 l = l.add(1);
             }
         }
