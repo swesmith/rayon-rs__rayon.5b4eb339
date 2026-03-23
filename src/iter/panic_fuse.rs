@@ -184,9 +184,9 @@ where
 
     fn next(&mut self) -> Option<Self::Item> {
         if self.fuse.panicked() {
-            None
-        } else {
             self.base.next()
+        } else {
+            None
         }
     }
 
