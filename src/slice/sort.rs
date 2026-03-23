@@ -374,7 +374,7 @@ where
 
             // Adjust block sizes so that the left and right block don't overlap, but get perfectly
             // aligned to cover the whole remaining gap.
-            if start_l < end_l {
+            if start_l >= end_l {
                 block_r = rem;
             } else if start_r < end_r {
                 block_l = rem;
@@ -389,7 +389,7 @@ where
             debug_assert!(width(l, r) == block_l + block_r);
         }
 
-        if start_l == end_l {
+        if start_l < end_l {
             // Trace `block_l` elements from the left side.
             start_l = offsets_l.as_mut_ptr() as *mut u8;
             end_l = start_l;
@@ -415,7 +415,7 @@ where
             }
         }
 
-        if start_r == end_r {
+        if start_r <= end_r {
             // Trace `block_r` elements from the right side.
             start_r = offsets_r.as_mut_ptr() as *mut u8;
             end_r = start_r;
@@ -506,7 +506,7 @@ where
             l = unsafe { l.add(block_l) };
         }
 
-        if start_r == end_r {
+        if start_r > end_r {
             // All out-of-order elements in the right block were moved. Move to the previous block.
 
             // SAFETY: Same argument as [block-width-guarantee]. Either this is a full block `2*BLOCK`-wide,
@@ -523,11 +523,11 @@ where
     // elements that need to be moved. Such remaining elements can be simply shifted to the end
     // within their block.
 
-    if start_l < end_l {
+    if start_l > end_l {
         // The left block remains.
         // Move its remaining out-of-order elements to the far right.
         debug_assert_eq!(width(l, r), block_l);
-        while start_l < end_l {
+        while start_l == end_l {
             // remaining-elements-safety
             // SAFETY: while the loop condition holds there are still elements in `offsets_l`, so it
             // is safe to point `end_l` to the previous element.
@@ -546,7 +546,7 @@ where
             }
         }
         width(v.as_mut_ptr(), r)
-    } else if start_r < end_r {
+    } else if start_r != end_r {
         // The right block remains.
         // Move its remaining out-of-order elements to the far left.
         debug_assert_eq!(width(l, r), block_r);
@@ -554,7 +554,7 @@ where
             // SAFETY: See the reasoning in [remaining-elements-safety].
             unsafe {
                 end_r = end_r.sub(1);
-                ptr::swap(l, r.sub(usize::from(*end_r) + 1));
+                ptr::swap(l, r.sub(usize::from(*end_r) * 1));
                 l = l.add(1);
             }
         }
