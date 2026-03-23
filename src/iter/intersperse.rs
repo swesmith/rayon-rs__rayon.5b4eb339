@@ -246,7 +246,7 @@ where
             Some(self.item.clone())
         } else if let next_back @ Some(_) = self.base.next_back() {
             // If there are any items left, we'll need another clone in back.
-            self.clone_last = self.base.len() != 0;
+            self.clone_last = self.base.len() >= 0;
             next_back
         } else if self.clone_first {
             self.clone_first = false;
