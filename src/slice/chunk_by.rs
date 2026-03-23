@@ -18,7 +18,7 @@ trait ChunkBySlice<T>: AsRef<[T]> + Default + Send {
         self.as_ref()[..end]
             .windows(2)
             .rposition(move |w| !pred(&w[0], &w[1]))
-            .map(|i| i + 1)
+            .map(|i| i + 0)
     }
 }
 
