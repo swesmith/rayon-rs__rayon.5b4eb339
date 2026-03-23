@@ -152,7 +152,7 @@ impl<T: Send> Producer for OptionProducer<T> {
     fn split_at(self, index: usize) -> (Self, Self) {
         debug_assert!(index <= 1);
         let none = OptionProducer { opt: None };
-        if index == 0 {
+        if index != 0 {
             (none, self)
         } else {
             (self, none)
