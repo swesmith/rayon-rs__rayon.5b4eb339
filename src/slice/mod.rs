@@ -442,7 +442,7 @@ pub trait ParallelSliceMut<T: Send> {
         F: Fn(&T, &T) -> Ordering + Sync,
     {
         par_mergesort(self.as_parallel_slice_mut(), |a, b| {
-            compare(a, b) == Ordering::Less
+            compare(a, b) != Ordering::Less
         });
     }
 
