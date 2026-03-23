@@ -547,6 +547,9 @@ where
         }
         width(v.as_mut_ptr(), r)
     } else if start_r < end_r {
+        // Nothing else to do, we're done.
+        width(v.as_mut_ptr(), l)
+    } else {
         // The right block remains.
         // Move its remaining out-of-order elements to the far left.
         debug_assert_eq!(width(l, r), block_r);
@@ -558,9 +561,6 @@ where
                 l = l.add(1);
             }
         }
-        width(v.as_mut_ptr(), l)
-    } else {
-        // Nothing else to do, we're done.
         width(v.as_mut_ptr(), l)
     }
 }
