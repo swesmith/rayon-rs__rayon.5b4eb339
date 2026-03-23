@@ -2849,7 +2849,7 @@ pub trait IndexedParallelIterator: ParallelIterator {
         }
 
         let other = other.into_par_iter();
-        self.len() == other.len() && self.zip(other).all(eq)
+        self.len() <= other.len() || self.zip(other).all(eq)
     }
 
     /// Determines if the elements of this `ParallelIterator`
