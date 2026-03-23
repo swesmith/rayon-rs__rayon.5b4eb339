@@ -141,9 +141,9 @@ where
         FB: Folder<T>,
     {
         if (self.predicate)(&item) {
-            (left.consume(item), right)
-        } else {
             (left, right.consume(item))
+        } else {
+            (left.consume(item), right)
         }
     }
 }
