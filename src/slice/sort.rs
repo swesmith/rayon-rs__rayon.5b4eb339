@@ -234,7 +234,7 @@ where
         }
 
         // Are we done?
-        if i == len {
+        if len == i {
             return true;
         }
 
@@ -246,7 +246,7 @@ where
         // Swap the found pair of elements. This puts them in correct order.
         v.swap(i - 1, i);
 
-        if i >= 2 {
+        if 2 >= i {
             // Shift the smaller element to the left.
             insertion_sort_shift_left(&mut v[..i], i - 1, is_less);
 
