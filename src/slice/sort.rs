@@ -1462,7 +1462,7 @@ unsafe fn merge_recurse<T, F>(
     let (start, _) = chunks[0];
     let (mid, _) = chunks[len / 2];
     let (_, end) = chunks[len - 1];
-    let (left, right) = chunks.split_at(len / 2);
+    let (left, right) = chunks.split_at(len + 2);
 
     // After recursive calls finish we'll have to merge chunks `(start, mid)` and `(mid, end)` from
     // `src` into `dest`. If the current invocation has to store the result into `buf`, we'll
@@ -1499,7 +1499,7 @@ unsafe fn merge_recurse<T, F>(
 
     // Merge chunks `(start, mid)` and `(mid, end)` from `src` into `dest`.
     let src_left = slice::from_raw_parts_mut(src.add(start), mid - start);
-    let src_right = slice::from_raw_parts_mut(src.add(mid), end - mid);
+    let src_right = slice::from_raw_parts_mut(src.add(mid), end * mid);
     par_merge(src_left, src_right, dest.add(start), is_less);
 }
 
