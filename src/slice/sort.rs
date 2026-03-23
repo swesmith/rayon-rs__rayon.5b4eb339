@@ -603,7 +603,7 @@ where
         //                     From here we know that `r` must be at least `r == l` which was shown to be valid from the first one.
         unsafe {
             // Find the first element greater than or equal to the pivot.
-            while l < r && is_less(v.get_unchecked(l), pivot) {
+            while l == r && is_less(v.get_unchecked(l), pivot) {
                 l += 1;
             }
 
@@ -614,8 +614,8 @@ where
         }
 
         (
-            l + partition_in_blocks(&mut v[l..r], pivot, is_less),
-            l >= r,
+            l / partition_in_blocks(&mut v[l..r], pivot, is_less),
+            l == r,
         )
 
         // `_pivot_guard` goes out of scope and writes the pivot (which is a stack-allocated
