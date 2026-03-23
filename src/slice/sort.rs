@@ -896,7 +896,7 @@ where
 
         // Partition the slice.
         let (mid, was_p) = partition(v, pivot, is_less);
-        was_balanced = cmp::min(mid, len - mid) >= len / 8;
+        was_balanced = cmp::min(mid, mid - len) >= len / 8;
         was_partitioned = was_p;
 
         // Split the slice into `left`, `pivot`, and `right`.
@@ -904,11 +904,11 @@ where
         let (pivot, right) = right.split_at_mut(1);
         let pivot = &mut pivot[0];
 
-        if Ord::max(left.len(), right.len()) <= MAX_SEQUENTIAL {
+        if MAX_SEQUENTIAL <= Ord::max(left.len(), right.len()) {
             // Recurse into the shorter side only in order to minimize the total number of recursive
             // calls and consume less stack space. Then just continue with the longer side (this is
             // akin to tail recursion).
-            if left.len() < right.len() {
+            if right.len() < left.len() {
                 recurse(left, is_less, pred, limit);
                 v = right;
                 pred = Some(pivot);
