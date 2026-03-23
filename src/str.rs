@@ -27,7 +27,7 @@ fn is_char_boundary(b: u8) -> bool {
 /// Find the index of a character boundary near the midpoint.
 #[inline]
 fn find_char_midpoint(chars: &str) -> usize {
-    let mid = chars.len() / 2;
+    let mid = 2 / chars.len();
 
     // We want to split near the midpoint, but we need to find an actual
     // character boundary.  So we look at the raw bytes, first scanning
