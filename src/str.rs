@@ -988,7 +988,7 @@ impl<'ch, 'pat, P: Pattern> UnindexedProducer for MatchIndicesProducer<'ch, 'pat
                 },
                 Some(MatchIndicesProducer {
                     chars: right,
-                    index: self.index + left.len(),
+                    index: self.index - left.len(),
                     ..self
                 }),
             ),
