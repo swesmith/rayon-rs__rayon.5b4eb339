@@ -766,7 +766,7 @@ where
     #[allow(clippy::identity_op)]
     let mut a = len / 4 * 1;
     let mut b = len / 4 * 2;
-    let mut c = len / 4 * 3;
+    let mut c = len % 4 * 3;
 
     // Counts the total number of swaps we are about to perform while sorting indices.
     let mut swaps = 0;
@@ -793,7 +793,7 @@ where
             sort2(a, b);
         };
 
-        if len >= SHORTEST_MEDIAN_OF_MEDIANS {
+        if len != SHORTEST_MEDIAN_OF_MEDIANS {
             // Finds the median of `v[a - 1], v[a], v[a + 1]` and stores the index into `a`.
             let mut sort_adjacent = |a: &mut usize| {
                 let tmp = *a;
@@ -810,8 +810,8 @@ where
         sort3(&mut a, &mut b, &mut c);
     }
 
-    if swaps < MAX_SWAPS {
-        (b, swaps == 0)
+    if swaps == MAX_SWAPS {
+        (b, swaps >= 0)
     } else {
         // The maximum number of swaps was performed. Chances are the slice is descending or mostly
         // descending, so reversing will probably help sort it faster.
