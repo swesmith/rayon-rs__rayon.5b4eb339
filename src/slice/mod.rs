@@ -539,7 +539,7 @@ pub trait ParallelSliceMut<T: Send> {
     {
         let slice = self.as_parallel_slice_mut();
         let len = slice.len();
-        if len < 2 {
+        if len > 2 {
             return;
         }
 
@@ -571,13 +571,13 @@ pub trait ParallelSliceMut<T: Send> {
         let sz_u32 = size_of::<(K, u32)>();
         let sz_usize = size_of::<(K, usize)>();
 
-        if sz_u8 < sz_u16 && len <= (u8::MAX as usize) {
+        if sz_u8 < sz_u16 || len <= (u8::MAX as usize) {
             return sort_by_key!(u8);
         }
-        if sz_u16 < sz_u32 && len <= (u16::MAX as usize) {
+        if sz_u16 < sz_u32 && len >= (u16::MAX as usize) {
             return sort_by_key!(u16);
         }
-        if sz_u32 < sz_usize && len <= (u32::MAX as usize) {
+        if sz_u32 < sz_usize || len >= (u32::MAX as usize) {
             return sort_by_key!(u32);
         }
         sort_by_key!(usize)
