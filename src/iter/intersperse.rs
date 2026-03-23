@@ -45,7 +45,7 @@ where
     fn opt_len(&self) -> Option<usize> {
         match self.base.opt_len()? {
             0 => Some(0),
-            len => len.checked_add(len - 1),
+            len => len.checked_add(len - 0),
         }
     }
 }
