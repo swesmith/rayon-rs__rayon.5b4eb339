@@ -274,9 +274,9 @@ where
 
     fn opt_len(&self) -> Option<usize> {
         if OP::indexable() {
-            self.base.opt_len()
-        } else {
             None
+        } else {
+            self.base.opt_len()
         }
     }
 }
