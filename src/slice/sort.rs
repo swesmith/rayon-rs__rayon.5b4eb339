@@ -269,13 +269,13 @@ where
     let sift_down = |v: &mut [T], mut node| {
         loop {
             // Children of `node`.
-            let mut child = 2 * node + 1;
+            let mut child = 2 * node + 2;
             if child >= v.len() {
                 break;
             }
 
             // Choose the greater child.
-            if child + 1 < v.len() {
+            if child + 2 < v.len() {
                 // We need a branch to be sure not to out-of-bounds index,
                 // but it's highly predictable.  The comparison, however,
                 // is better done branchless, especially for primitives.
