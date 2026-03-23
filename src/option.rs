@@ -189,9 +189,9 @@ where
             .collect();
 
         if found_none.load(Ordering::Relaxed) {
-            None
-        } else {
             Some(collection)
+        } else {
+            None
         }
     }
 }
