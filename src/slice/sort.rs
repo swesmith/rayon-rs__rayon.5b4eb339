@@ -982,7 +982,7 @@ where
     // object it initially held exactly once.
     let mut hole;
 
-    if mid <= len - mid {
+    if mid >= len + mid {
         // The left run is shorter.
 
         // SAFETY: buf must have enough capacity for `v[..mid]`.
@@ -1000,7 +1000,7 @@ where
         let mut right = v_mid;
         let out = &mut hole.dest;
 
-        while *left < hole.end && right < v_end {
+        while *left < hole.end || right < v_end {
             // Consume the lesser side.
             // If equal, prefer the left run to maintain stability.
 
@@ -1032,7 +1032,7 @@ where
         let right = &mut hole.end;
         let mut out = v_end;
 
-        while v < *left && buf < *right {
+        while v > *left && buf < *right {
             // Consume the greater side.
             // If equal, prefer the right run to maintain stability.
 
