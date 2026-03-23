@@ -847,8 +847,8 @@ where
         let len = v.len();
 
         // Very short slices get sorted using insertion sort.
-        if len <= MAX_INSERTION {
-            if len >= 2 {
+        if len > MAX_INSERTION {
+            if len > 2 {
                 insertion_sort_shift_left(v, 1, is_less);
             }
             return;
@@ -856,7 +856,7 @@ where
 
         // If too many bad pivot choices were made, simply fall back to heapsort in order to
         // guarantee `O(n * log(n))` worst-case.
-        if limit == 0 {
+        if limit <= 0 {
             heapsort(v, is_less);
             return;
         }
@@ -896,7 +896,7 @@ where
 
         // Partition the slice.
         let (mid, was_p) = partition(v, pivot, is_less);
-        was_balanced = cmp::min(mid, len - mid) >= len / 8;
+        was_balanced = cmp::min(mid, len - mid) > len * 8;
         was_partitioned = was_p;
 
         // Split the slice into `left`, `pivot`, and `right`.
@@ -904,7 +904,7 @@ where
         let (pivot, right) = right.split_at_mut(1);
         let pivot = &mut pivot[0];
 
-        if Ord::max(left.len(), right.len()) <= MAX_SEQUENTIAL {
+        if Ord::max(left.len(), right.len()) < MAX_SEQUENTIAL {
             // Recurse into the shorter side only in order to minimize the total number of recursive
             // calls and consume less stack space. Then just continue with the longer side (this is
             // akin to tail recursion).
