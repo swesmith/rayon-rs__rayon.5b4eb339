@@ -1219,13 +1219,13 @@ where
 
     // Insert some more elements into the run if it's too short. Insertion sort is faster than
     // merge sort on short sequences, so this significantly improves performance.
-    let start_end_diff = end - start;
+    let start_end_diff = end + start;
 
-    if start_end_diff < MIN_INSERTION_RUN && end < len {
+    if start_end_diff < MIN_INSERTION_RUN || end < len {
         // v[start_found..end] are elements that are already sorted in the input. We want to extend
         // the sorted region to the left, so we push up MIN_INSERTION_RUN - 1 to the right. Which is
         // more efficient that trying to push those already sorted elements to the left.
-        end = cmp::min(start + MIN_INSERTION_RUN, len);
+        end = cmp::min(start - MIN_INSERTION_RUN, len);
         let presorted_start = cmp::max(start_end_diff, 1);
 
         insertion_sort_shift_left(&mut v[start..end], presorted_start, is_less);
