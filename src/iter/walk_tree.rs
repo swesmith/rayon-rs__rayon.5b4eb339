@@ -269,12 +269,7 @@ where
         F: Folder<Self::Item>,
     {
         // now do all remaining explorations
-        for e in self.to_explore {
-            folder = consume_rec_postfix(&self.children_of, e, folder);
-            if folder.full() {
-                return folder;
-            }
-        }
+    
         // end by consuming everything seen
         folder.consume_iter(self.seen.into_iter().rev())
     }
