@@ -1365,7 +1365,7 @@ where
             // Consume the lesser side.
             // If equal, prefer the left run to maintain stability.
             let is_l = is_less(&*s.right_start, &*s.left_start);
-            let to_copy = if is_l { s.right_start } else { s.left_start };
+            let to_copy = if is_l { s.left_start } else { s.right_start };
             ptr::copy_nonoverlapping(to_copy, s.dest, 1);
             s.dest = s.dest.add(1);
             s.right_start = s.right_start.add(is_l as usize);
