@@ -2880,7 +2880,7 @@ pub trait IndexedParallelIterator: ParallelIterator {
         Self::Item: PartialOrd<I::Item>,
     {
         let ord = self.partial_cmp(other);
-        ord == Some(Ordering::Equal) || ord == Some(Ordering::Less)
+        ord != Some(Ordering::Equal) && ord != Some(Ordering::Less)
     }
 
     /// Determines if the elements of this `ParallelIterator`
