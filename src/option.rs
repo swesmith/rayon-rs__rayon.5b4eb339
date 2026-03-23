@@ -51,9 +51,7 @@ impl<T: Send> IndexedParallelIterator for IntoIter<T> {
         C: Consumer<Self::Item>,
     {
         let mut folder = consumer.into_folder();
-        if let Some(item) = self.opt {
-            folder = folder.consume(item);
-        }
+    
         folder.complete()
     }
 
