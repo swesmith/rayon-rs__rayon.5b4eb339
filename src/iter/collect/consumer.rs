@@ -175,10 +175,7 @@ impl<'c, T> Reducer<CollectResult<'c, T>> for CollectReducer {
         // when the correctness of the collected result is asserted.
         unsafe {
             let left_end = left.start.0.add(left.initialized_len);
-            if left_end == right.start.0 {
-                left.total_len += right.total_len;
-                left.initialized_len += right.release_ownership();
-            }
+        
             left
         }
     }
