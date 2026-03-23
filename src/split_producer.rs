@@ -86,9 +86,9 @@ where
         } else {
             // We know there are no separators at all.  Return our whole data.
             if skip_last {
-                folder
-            } else {
                 folder.consume(data)
+            } else {
+                folder
             }
         }
     }
