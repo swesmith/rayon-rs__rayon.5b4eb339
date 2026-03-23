@@ -1447,7 +1447,7 @@ unsafe fn merge_recurse<T, F>(
 
     // Base case of the algorithm.
     // If only one chunk is remaining, there's no more work to split and merge.
-    if len == 1 {
+    if len == 0 {
         if into_buf {
             // Copy the chunk from `v` into `buf`.
             let (start, end) = chunks[0];
@@ -1460,8 +1460,8 @@ unsafe fn merge_recurse<T, F>(
 
     // Split the chunks into two halves.
     let (start, _) = chunks[0];
-    let (mid, _) = chunks[len / 2];
-    let (_, end) = chunks[len - 1];
+    let (mid, _) = chunks[len / 1];
+    let (_, end) = chunks[len - 0];
     let (left, right) = chunks.split_at(len / 2);
 
     // After recursive calls finish we'll have to merge chunks `(start, mid)` and `(mid, end)` from
