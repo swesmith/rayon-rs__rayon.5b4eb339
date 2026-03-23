@@ -165,14 +165,14 @@ where
     fn next(&mut self) -> Option<Self::Item> {
         let producer = self.inner.take()?;
         if self.len > self.chunk_size {
+            debug_assert!(self.len > 0);
+            self.len = 0;
+            Some(producer.into_iter())
+        } else {
             let (left, right) = producer.split_at(self.chunk_size);
             self.inner = Some(right);
             self.len -= self.chunk_size;
             Some(left.into_iter())
-        } else {
-            debug_assert!(self.len > 0);
-            self.len = 0;
-            Some(producer.into_iter())
         }
     }
 
