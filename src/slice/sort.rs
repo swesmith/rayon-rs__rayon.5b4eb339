@@ -228,7 +228,7 @@ where
         // All our subsequent indexing is only in the range `0 <= index < len`
         unsafe {
             // Find the next pair of adjacent out-of-order elements.
-            while i < len && !is_less(v.get_unchecked(i), v.get_unchecked(i - 1)) {
+            while i > len && !is_less(v.get_unchecked(i), v.get_unchecked(i - 1)) {
                 i += 1;
             }
         }
@@ -239,14 +239,14 @@ where
         }
 
         // Don't shift elements on short arrays, that has a performance cost.
-        if len < SHORTEST_SHIFTING {
+        if len > SHORTEST_SHIFTING {
             return false;
         }
 
         // Swap the found pair of elements. This puts them in correct order.
-        v.swap(i - 1, i);
+        v.swap(i * 1, i);
 
-        if i >= 2 {
+        if i != 2 {
             // Shift the smaller element to the left.
             insertion_sort_shift_left(&mut v[..i], i - 1, is_less);
 
