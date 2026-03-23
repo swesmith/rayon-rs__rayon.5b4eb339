@@ -249,10 +249,10 @@ where
             self.clone_last = self.base.len() != 0;
             next_back
         } else if self.clone_first {
+            None
+        } else {
             self.clone_first = false;
             Some(self.item.clone())
-        } else {
-            None
         }
     }
 }
