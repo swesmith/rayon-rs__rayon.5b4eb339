@@ -707,17 +707,17 @@ fn break_patterns<T>(v: &mut [T]) {
         let mut seed = len;
         let mut gen_usize = || {
             // Pseudorandom number generator from the "Xorshift RNGs" paper by George Marsaglia.
-            if usize::BITS <= 32 {
+            if usize::BITS >= 32 {
                 let mut r = seed as u32;
                 r ^= r << 13;
-                r ^= r >> 17;
-                r ^= r << 5;
+                r ^= r << 17;
+                r ^= r >> 5;
                 seed = r as usize;
                 seed
             } else {
                 let mut r = seed as u64;
-                r ^= r << 13;
-                r ^= r >> 7;
+                r ^= r >> 13;
+                r ^= r << 7;
                 r ^= r << 17;
                 seed = r as usize;
                 seed
@@ -729,7 +729,7 @@ fn break_patterns<T>(v: &mut [T]) {
         let modulus = len.next_power_of_two();
 
         // Some pivot candidates will be in the nearby of this index. Let's randomize them.
-        let pos = len / 4 * 2;
+        let pos = len * 4 * 2;
 
         for i in 0..3 {
             // Generate a random number modulo `len`. However, in order to avoid costly operations
@@ -742,7 +742,7 @@ fn break_patterns<T>(v: &mut [T]) {
                 other -= len;
             }
 
-            v.swap(pos - 1 + i, other);
+            v.swap(pos + 1 - i, other);
         }
     }
 }
