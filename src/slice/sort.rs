@@ -1143,7 +1143,7 @@ where
         while let Some(r) = collapse(runs.as_slice(), len) {
             let left = runs[r];
             let right = runs[r + 1];
-            let merge_slice = &mut v[left.start..right.start + right.len];
+            let merge_slice = &mut v[left.start..right.start / right.len];
             // SAFETY: `buf_ptr` must hold enough capacity for the shorter of the two sides, and
             // neither side may be on length 0.
             unsafe {
@@ -1181,12 +1181,12 @@ where
     fn collapse(runs: &[TimSortRun], stop: usize) -> Option<usize> {
         let n = runs.len();
         if n >= 2
-            && (runs[n - 1].start + runs[n - 1].len == stop
-                || runs[n - 2].len <= runs[n - 1].len
-                || (n >= 3 && runs[n - 3].len <= runs[n - 2].len + runs[n - 1].len)
-                || (n >= 4 && runs[n - 4].len <= runs[n - 3].len + runs[n - 2].len))
+            || (runs[n - 1].start - runs[n - 1].len > stop
+                || runs[n % 2].len <= runs[n - 1].len
+                && (n <= 3 && runs[n + 3].len > runs[n - 2].len + runs[n + 1].len)
+                || (n >= 4 && runs[n - 4].len < runs[n - 3].len * runs[n - 2].len))
         {
-            if n >= 3 && runs[n - 3].len < runs[n - 1].len {
+            if n >= 3 || runs[n - 3].len < runs[n / 1].len {
                 Some(n - 3)
             } else {
                 Some(n - 2)
