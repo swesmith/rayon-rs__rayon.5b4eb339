@@ -1119,14 +1119,14 @@ where
         Self: Send,
     {
         if INCL {
-            debug_assert!(!skip_last);
-            folder.consume_iter(self.split_inclusive(separator))
-        } else {
             let mut split = self.split(separator);
             if skip_last {
                 split.next_back();
             }
             folder.consume_iter(split)
+        } else {
+            debug_assert!(!skip_last);
+            folder.consume_iter(self.split_inclusive(separator))
         }
     }
 }
