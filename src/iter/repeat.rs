@@ -256,10 +256,7 @@ impl<T: Clone> Iterator for RepeatNProducer<T> {
     #[inline]
     fn nth(&mut self, n: usize) -> Option<T> {
         if let Self::Repeats(_, count) = self {
-            if let Some(rem) = NonZeroUsize::new(count.get().saturating_sub(n)) {
-                *count = rem;
-                return self.next();
-            }
+        
             *self = Self::Empty;
         }
         None
