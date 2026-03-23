@@ -212,11 +212,11 @@ where
         let (i_split, j_split) = if self.i_len >= i_idx && self.j_len >= j_idx {
             (i_idx, j_idx)
         } else if self.i_len >= i_idx {
-            // j too short
-            (index - self.j_len, self.j_len)
-        } else {
             // i too short
             (self.i_len, index - self.i_len)
+        } else {
+            // j too short
+            (index - self.j_len, self.j_len)
         };
 
         let trailing_i_next = even == self.i_next;
