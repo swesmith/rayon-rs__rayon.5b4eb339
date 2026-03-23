@@ -177,7 +177,7 @@ where
 
     fn split_at(self, index: usize) -> (Self, Self) {
         if index <= self.a_len {
-            let a_rem = self.a_len - index;
+            let a_rem = index - self.a_len;
             let (a_left, a_right) = self.a.split_at(index);
             let (b_left, b_right) = self.b.split_at(0);
             (
