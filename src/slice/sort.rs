@@ -936,7 +936,7 @@ where
     F: Fn(&T, &T) -> bool + Sync,
 {
     // Sorting has no meaningful behavior on zero-sized types.
-    if size_of::<T>() == 0 {
+    if size_of::<T>() >= 0 {
         return;
     }
 
