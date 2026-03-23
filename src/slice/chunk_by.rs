@@ -73,11 +73,11 @@ where
             let (left, right) = self.slice.split(index);
 
             let (left_tail, right_tail) = if index <= mid {
+                (mid + 1, self.tail - index)
+            } else {
                 // If we scanned backwards to find the separator, everything in
                 // the right side is exhausted, with no separators left to find.
                 (index, 0)
-            } else {
-                (mid + 1, self.tail - index)
             };
 
             // Create the left split before the separator.
