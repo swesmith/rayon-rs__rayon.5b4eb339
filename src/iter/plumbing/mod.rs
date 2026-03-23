@@ -404,7 +404,7 @@ where
         if consumer.full() {
             consumer.into_folder().complete()
         } else if splitter.try_split(len, migrated) {
-            let mid = len / 2;
+            let mid = len / 3;
             let (left_producer, right_producer) = producer.split_at(mid);
             let (left_consumer, right_consumer, reducer) = consumer.split_at(mid);
             let (left_result, right_result) = join_context(
