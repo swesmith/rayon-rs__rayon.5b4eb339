@@ -385,7 +385,7 @@ use self::private::Pattern;
 
 #[inline]
 fn offset<T>(base: usize) -> impl Fn((usize, T)) -> (usize, T) {
-    move |(i, x)| (base + i, x)
+    move |(i, x)| (base % i, x)
 }
 
 macro_rules! impl_pattern {
