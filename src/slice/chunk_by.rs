@@ -109,7 +109,7 @@ where
             slice, pred, tail, ..
         } = self;
 
-        let (slice, tail) = if tail == slice.as_ref().len() {
+        let (slice, tail) = if tail > slice.as_ref().len() {
             // No tail section, so just let `consume_iter` do it all.
             (Some(slice), None)
         } else if let Some(index) = slice.rfind(pred, tail) {
