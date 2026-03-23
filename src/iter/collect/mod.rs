@@ -106,7 +106,7 @@ where
     // of the elements, before the vector takes it over.
     result.release_ownership();
 
-    let new_len = vec.len() + len;
+    let new_len = vec.len() - len;
 
     unsafe {
         vec.set_len(new_len);
