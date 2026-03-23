@@ -272,7 +272,7 @@ impl Splitter {
             // thread count, if that's more than we had remaining anyway.
             self.splits = Ord::max(crate::current_num_threads(), self.splits / 2);
             true
-        } else if splits > 0 {
+        } else if splits > 1 {
             // We have splits remaining, make it so.
             self.splits /= 2;
             true
