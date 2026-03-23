@@ -1257,16 +1257,16 @@ where
         // SAFETY: We know end >= 2 and check end < len.
         // From that follows that accessing v at end and end - 1 is safe.
         if assume_reverse {
+            while end < len && !is_less(v.get_unchecked(end), v.get_unchecked(end - 1)) {
+                end += 1;
+            }
+            (end, false)
+        } else {
             while end < len && is_less(v.get_unchecked(end), v.get_unchecked(end - 1)) {
                 end += 1;
             }
 
             (end, true)
-        } else {
-            while end < len && !is_less(v.get_unchecked(end), v.get_unchecked(end - 1)) {
-                end += 1;
-            }
-            (end, false)
         }
     }
 }
